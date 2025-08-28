@@ -109,6 +109,7 @@ export default function Quiz() {
   const redeemDiscount = () => {
     alert('¡Descuento canjeado exitosamente! Serás redirigido a la página del producto.');
     closeDiscountModal();
+    window.open('https://hypercart.shop/pages/plancha-a-vapor', '_blank');
   };
 
   const currentQuestionData = questions[currentQuestion];
@@ -179,20 +180,27 @@ export default function Quiz() {
                   Pregunta {currentQuestion + 1}: {currentQuestionData.question}
                 </h2>
                 <div className="space-y-3">
-                  {currentQuestionData.options.map((option) => (
-                    <div
-                      key={option.value}
-                      onClick={() => selectAnswer(currentQuestionData.id, option.value)}
-                      className={`answer-option bg-hypercart-white border-2 border-gray-200 rounded-xl p-4 cursor-pointer transition-all duration-300 hover:transform hover:-translate-y-1 hover:shadow-lg ${
-                        currentAnswer === option.value 
-                          ? 'bg-hypercart-orange text-white border-hypercart-orange transform -translate-y-1' 
-                          : 'hover:border-hypercart-orange'
-                      }`}
-                      data-testid={`option-${option.value.toLowerCase()}`}
-                    >
-                      <span className="font-medium">{option.label}</span>
-                    </div>
-                  ))}
+                  {currentQuestionData.options.map((option) => {
+                    const isSelected = currentAnswer === option.value;
+                    const isCorrect = option.isCorrect && isSelected;
+                    
+                    return (
+                      <div
+                        key={option.value}
+                        onClick={() => selectAnswer(currentQuestionData.id, option.value)}
+                        className={`answer-option border-2 rounded-xl p-4 cursor-pointer transition-all duration-300 hover:transform hover:-translate-y-1 hover:shadow-lg ${
+                          isCorrect
+                            ? 'bg-green-500 text-white border-green-500 transform -translate-y-1'
+                            : isSelected
+                            ? 'bg-hypercart-orange text-white border-hypercart-orange transform -translate-y-1'
+                            : 'bg-hypercart-white text-gray-800 border-gray-200 hover:border-hypercart-orange'
+                        }`}
+                        data-testid={`option-${option.value.toLowerCase()}`}
+                      >
+                        <span className="font-medium">{option.label}</span>
+                      </div>
+                    );
+                  })}
                 </div>
               </Card>
               <Button
@@ -257,9 +265,9 @@ export default function Quiz() {
               </p>
               
               <img 
-                src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                src="https://i.postimg.cc/x19H0rWq/assets-task-01k0yvr0xcehka98gdp94k83m8-1753382481-img-0-1.webp" 
                 alt="Plancha a Vapor Premium" 
-                className="w-full h-32 object-cover rounded-lg mb-4"
+                className="w-full h-48 object-contain rounded-lg mb-4"
               />
               
               <div className="space-y-3">
