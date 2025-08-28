@@ -128,7 +128,6 @@ export default function Quiz() {
           />
         </div>
       </header>
-
       {/* Progress Bar */}
       {currentStage !== 'welcome' && (
         <div className="bg-hypercart-white px-4 py-3 shadow-sm">
@@ -143,7 +142,6 @@ export default function Quiz() {
           </div>
         </div>
       )}
-
       {/* Main Content */}
       <main className="px-4 py-6">
         <div className="max-w-md mx-auto">
@@ -226,10 +224,7 @@ export default function Quiz() {
                 <h2 className="text-2xl font-bold text-foreground mb-4">
                   ¡Felicitaciones!
                 </h2>
-                <p className="text-foreground opacity-80 mb-6 leading-relaxed">
-                  Has completado exitosamente nuestro quiz. Como recompensa, 
-                  tienes un descuento especial esperándote.
-                </p>
+                <p className="text-foreground opacity-80 mb-6 leading-relaxed">Has completado exitosamente nuestro quiz promocional. Como recompensa, tienes un descuento especial esperándote.</p>
                 <Button
                   onClick={openDiscountModal}
                   className="w-full bg-success text-white font-semibold py-4 px-6 rounded-xl hover:bg-green-600 transition-all duration-300 transform hover:scale-105"
@@ -242,7 +237,6 @@ export default function Quiz() {
           )}
         </div>
       </main>
-
       {/* Discount Modal */}
       {showDiscountModal && (
         <div 
@@ -291,7 +285,6 @@ export default function Quiz() {
           </div>
         </div>
       )}
-
       {/* Success Toast */}
       {showSuccessToast && (
         <div className="fixed top-4 right-4 bg-success text-white px-6 py-3 rounded-lg shadow-lg z-50 animate-in slide-in-from-right">
